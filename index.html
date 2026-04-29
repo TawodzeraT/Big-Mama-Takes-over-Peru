@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Landmarks & History of Peru</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --crimson:    #8B1A1A;
+      --crimson-dk: #5C0F0F;
+      --gold:       #C9962A;
+      --gold-lt:    #E8C96A;
+      --cream:      #F7F1E3;
+      --parchment:  #EDE0C4;
+      --earth:      #4A3220;
+      --earth-lt:   #7A5C3E;
+      --stone:      #9E8E7A;
+      --sky:        #2C4A6E;
+      --dark:       #1A1208;
+      --white:      #FFFDF7;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      background: var(--dark);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 3rem;
+      background: rgba(26, 18, 8, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201, 150, 42, 0.25);
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--crimson); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--gold); display: block; transition: 0.3s; }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative; height: 100vh; min-height: 680px;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to top, rgba(26,18,8,0.97) 0%, rgba(26,18,8,0.55) 45%, rgba(26,18,8,0.2) 100%),
+        url('https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1800&q=85') center/cover no-repeat;
+      transform: scale(1.05);
+      animation: heroZoom 20s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to   { transform: scale(1.12); }
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 6rem 7rem;
+      max-width: 900px;
+    }
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--gold); display: block; }
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.6);
+    }
+    .hero-title em { color: var(--gold); font-style: normal; }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      font-weight: 300; font-style: italic;
+      color: var(--parchment); opacity: 0.88;
+      max-width: 580px; line-height: 1.7;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; right: 6rem; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--stone); text-decoration: none;
+    }
+    .scroll-line {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.4; transform: scaleY(1); }
+      50%      { opacity: 1;   transform: scaleY(1.15); }
+    }
+
+    /* ─── SECTION WRAPPERS ─── */
+    section { position: relative; }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 4rem;
+      opacity: 0.35;
+    }
+
+    /* ─── LANDMARK SECTION SHARED ─── */
+    .landmark {
+      padding: 7rem 0;
+    }
+    .landmark.alt-bg { background: rgba(255,255,255,0.02); }
+
+    .landmark-inner {
+      max-width: 1300px; margin: 0 auto;
+      padding: 0 4rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center;
+    }
+    .landmark-inner.rev { direction: rtl; }
+    .landmark-inner.rev > * { direction: ltr; }
+
+    .landmark-media { position: relative; }
+    .landmark-img-stack { position: relative; }
+    .landmark-img-main {
+      width: 100%; height: 480px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+      filter: brightness(0.92) saturate(1.1);
+    }
+    .landmark-img-accent {
+      position: absolute;
+      width: 45%; height: 200px;
+      object-fit: cover;
+      border: 3px solid var(--dark);
+      border-radius: 2px;
+    }
+    .img-accent-br { bottom: -1.5rem; right: -1.5rem; }
+    .img-accent-tl { top: -1.5rem; left: -1.5rem; }
+
+    .badge {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      background: var(--crimson);
+      color: var(--white);
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.45rem 0.85rem;
+    }
+
+    .landmark-text {}
+    .section-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.9rem;
+    }
+    .landmark-h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700; line-height: 1.15;
+      color: var(--white); margin-bottom: 1.5rem;
+    }
+    .landmark-desc {
+      font-size: 1.1rem; line-height: 1.85;
+      color: #C8B99A; margin-bottom: 1.8rem;
+    }
+
+    /* facts strip */
+    .facts-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: rgba(201,150,42,0.2);
+      border: 1px solid rgba(201,150,42,0.2);
+      margin-bottom: 2rem;
+    }
+    .fact-item {
+      padding: 1rem 1.2rem;
+      background: rgba(26,18,8,0.7);
+      text-align: center;
+    }
+    .fact-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--gold); display: block;
+    }
+    .fact-label {
+      font-size: 0.72rem; color: var(--stone);
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+
+    /* ─── TIMELINE ─── */
+    .timeline-wrap {
+      margin-top: 0.5rem;
+    }
+    .timeline-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 1px solid rgba(201,150,42,0.35);
+    }
+    .tl-item {
+      position: relative; margin-bottom: 1.2rem;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute; left: -1.5rem;
+      top: 0.35rem;
+      transform: translateX(-50%);
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--dark);
+    }
+    .tl-year {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem; font-weight: 700;
+      color: var(--crimson); letter-spacing: 0.1em;
+    }
+    .tl-text {
+      font-size: 0.9rem; color: var(--stone); line-height: 1.55;
+    }
+
+    /* ─── BULLET FEATURES ─── */
+    .feature-list {
+      list-style: none;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+    .feature-list li {
+      font-size: 0.9rem; color: var(--stone);
+      padding-left: 1.2rem; position: relative;
+    }
+    .feature-list li::before {
+      content: '◆';
+      position: absolute; left: 0;
+      color: var(--gold); font-size: 0.5rem;
+      top: 0.3rem;
+    }
+
+    /* ─── BIG QUOTE ─── */
+    .pull-quote {
+      border-left: 3px solid var(--crimson);
+      padding: 0.8rem 1.2rem;
+      margin: 1.5rem 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-style: italic;
+      color: var(--parchment); line-height: 1.65;
+    }
+
+    /* ─── CIVILIZATION SECTION ─── */
+    #civilizations { padding: 7rem 0; background: linear-gradient(180deg, #100A04 0%, #1A1208 100%); }
+    .civ-inner { max-width: 1300px; margin: 0 auto; padding: 0 4rem; }
+    .civ-header { text-align: center; margin-bottom: 4rem; }
+    .civ-h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 900; color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .civ-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-style: italic;
+      color: var(--stone);
+    }
+
+    /* mega timeline */
+    .mega-timeline {
+      position: relative;
+      padding: 2rem 0;
+    }
+    .mega-timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 0; bottom: 0; width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      transform: translateX(-50%);
+    }
+    .mega-tl-item {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+      position: relative;
+    }
+    .mega-tl-item:nth-child(even) .mega-tl-left  { order: 2; text-align: left; }
+    .mega-tl-item:nth-child(even) .mega-tl-right { order: 1; text-align: right; }
+
+    .mega-tl-left, .mega-tl-right { padding: 0 2rem; }
+
+    .mega-tl-era {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.4rem;
+    }
+    .mega-tl-civ {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem; font-weight: 700;
+      color: var(--white); margin-bottom: 0.6rem;
+    }
+    .mega-tl-desc {
+      font-size: 0.95rem; color: var(--stone); line-height: 1.75;
+    }
+    .mega-tl-dot {
+      position: absolute; left: 50%; top: 1rem;
+      transform: translate(-50%, 0);
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--crimson);
+      border: 2px solid var(--gold);
+      z-index: 2;
+    }
+
+    /* civ cards */
+    .civ-cards {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; margin-top: 4rem;
+    }
+    .civ-card {
+      border: 1px solid rgba(201,150,42,0.2);
+      padding: 1.8rem 1.5rem;
+      background: rgba(255,255,255,0.02);
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .civ-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+    }
+    .civ-card:hover { border-color: rgba(201,150,42,0.5); transform: translateY(-4px); }
+    .civ-card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .civ-card-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--gold); margin-bottom: 0.5rem;
+    }
+    .civ-card-period {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem; color: var(--crimson);
+      letter-spacing: 0.1em; margin-bottom: 0.8rem;
+    }
+    .civ-card-text { font-size: 0.88rem; color: var(--stone); line-height: 1.65; }
+
+    /* ─── GALLERY STRIP ─── */
+    .gallery-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      height: 260px; overflow: hidden;
+    }
+    .gallery-strip-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: filter 0.4s, transform 0.4s;
+      filter: brightness(0.7) saturate(0.8);
+      cursor: pointer;
+    }
+    .gallery-strip-img:hover {
+      filter: brightness(1) saturate(1.2);
+      transform: scale(1.05);
+    }
+
+    /* ─── FULL-BLEED FEATURE ─── */
+    .full-bleed {
+      position: relative; height: 500px;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .full-bleed-bg {
+      position: absolute; inset: 0;
+      object-fit: cover; width: 100%; height: 100%;
+      filter: brightness(0.4) saturate(0.9);
+    }
+    .full-bleed-content {
+      position: relative; z-index: 2;
+      max-width: 1300px; margin: 0 auto; padding: 0 4rem;
+      width: 100%;
+    }
+    .full-bleed-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .full-bleed-h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 900; color: var(--white);
+      max-width: 650px; line-height: 1.1;
+    }
+    .full-bleed-stat-row {
+      display: flex; gap: 3rem; margin-top: 2.5rem;
+    }
+    .fbs { text-align: center; }
+    .fbs-num {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem; font-weight: 900;
+      color: var(--gold);
+    }
+    .fbs-label { font-size: 0.8rem; color: var(--stone); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* ─── SOURCES ─── */
+    #sources {
+      padding: 6rem 0;
+      background: rgba(255,255,255,0.015);
+    }
+    .sources-inner { max-width: 900px; margin: 0 auto; padding: 0 4rem; }
+    .sources-h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--white); margin-bottom: 0.5rem;
+    }
+    .sources-rule { width: 60px; height: 2px; background: var(--crimson); margin-bottom: 2.5rem; }
+    .source-item {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .source-item:last-child { border-bottom: none; }
+    .source-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem; font-weight: 700;
+      color: var(--gold); margin-bottom: 0.3rem;
+    }
+    .source-text { font-size: 0.95rem; color: var(--stone); line-height: 1.7; }
+    .source-text em { color: var(--parchment); font-style: italic; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0C0804;
+      border-top: 1px solid rgba(201,150,42,0.15);
+      padding: 4rem 4rem 2rem;
+    }
+    .footer-grid {
+      max-width: 1300px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--gold); margin-bottom: 0.8rem;
+    }
+    .footer-brand-text {
+      font-size: 0.88rem; color: var(--stone);
+      line-height: 1.7; max-width: 280px;
+    }
+    .footer-col-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
+    .footer-links a {
+      font-size: 0.88rem; color: var(--stone);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-fact-item { margin-bottom: 0.8rem; }
+    .footer-fact-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem; letter-spacing: 0.1em;
+      color: var(--crimson); text-transform: uppercase;
+    }
+    .footer-fact-val { font-size: 0.9rem; color: var(--stone); }
+    .footer-bottom {
+      max-width: 1300px; margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 0.8rem; color: var(--stone); opacity: 0.6; }
+    .footer-flag { font-size: 1.4rem; }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1; transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* ─── SECTION LABEL BAND ─── */
+    .section-band {
+      background: var(--crimson-dk);
+      padding: 0.6rem 4rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+    }
+
+    /* ─── MAP EMBED SECTION ─── */
+    .map-section {
+      padding: 5rem 0;
+    }
+    .map-inner { max-width: 1300px; margin: 0 auto; padding: 0 4rem; }
+    .map-header { margin-bottom: 2rem; }
+    .map-h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--white);
+    }
+    .map-sub { font-size: 1rem; color: var(--stone); margin-top: 0.4rem; }
+    .map-frame {
+      width: 100%; height: 450px;
+      border: 1px solid rgba(201,150,42,0.2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .map-frame iframe { width: 100%; height: 100%; border: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .landmark-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .landmark-inner.rev { direction: ltr; }
+      .mega-timeline::before { left: 1.5rem; }
+      .mega-tl-item { grid-template-columns: 1fr; padding-left: 3rem; }
+      .mega-tl-item:nth-child(even) .mega-tl-left  { order: unset; text-align: left; }
+      .mega-tl-item:nth-child(even) .mega-tl-right { order: unset; text-align: left; }
+      .mega-tl-dot { left: 1.5rem; }
+      .civ-cards { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-content { padding: 0 2rem 6rem; }
+      .hero-scroll { right: 2rem; }
+    }
+    @media (max-width: 640px) {
+      .landmark-inner, .civ-inner { padding: 0 1.5rem; }
+      .civ-cards { grid-template-columns: 1fr; }
+      .gallery-strip { grid-template-columns: repeat(2, 1fr); height: 320px; }
+      .facts-strip { grid-template-columns: repeat(2, 1fr); }
+      .feature-list { grid-template-columns: 1fr; }
+      .full-bleed-stat-row { flex-wrap: wrap; gap: 1.5rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      .section-band, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .map-inner, .sources-inner { padding: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAVIGATION ══════════ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">PERU <span>✦</span> HISTORY</a>
+  <ul class="nav-links">
+    <li><a href="#machu-picchu">Machu Picchu</a></li>
+    <li><a href="#nazca">Nazca Lines</a></li>
+    <li><a href="#titicaca">Lake Titicaca</a></li>
+    <li><a href="#cusco">Cusco</a></li>
+    <li><a href="#civilizations">Civilizations</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">South America · Republic of Peru · Est. 1821</div>
+    <h1 class="hero-title">Landmarks &amp;<br>History of <em>Peru</em></h1>
+    <p class="hero-subtitle">Exploring Peru's Ancient Civilizations, Culture, and Historic Wonders — from the cloud-piercing citadels of the Inca to the enigmatic lines of the Nazca desert.</p>
+  </div>
+  <a href="#machu-picchu" class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </a>
+</section>
+
+<!-- ══════════ SECTION 1: MACHU PICCHU ══════════ -->
+<div class="section-band">Section I — Andean Citadel</div>
+<section class="landmark" id="machu-picchu">
+  <div class="landmark-inner">
+    <div class="landmark-media reveal">
+      <div class="landmark-img-stack">
+        <img class="landmark-img-main" src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=900&q=85" alt="Machu Picchu panorama" />
+        <img class="landmark-img-accent img-accent-br" src="https://images.unsplash.com/photo-1574169208507-84376144848b?w=500&q=80" alt="Inca stone detail" />
+        <div class="badge">UNESCO World Heritage · 1983</div>
+      </div>
+    </div>
+    <div class="landmark-text reveal reveal-delay-1">
+      <div class="section-tag">Machu Picchu · Cuzco Region</div>
+      <h2 class="landmark-h2">The Lost City of the Incas</h2>
+      <p class="landmark-desc">
+        Perched at 2,430 metres above sea level in the Andes Mountains, Machu Picchu stands as the most iconic testament to Inca ingenuity. Constructed during the reign of Emperor Pachacuti around 1450 AD, the citadel was likely a royal estate and religious sanctuary. Its existence remained largely unknown to the outside world until 1911, when American historian Hiram Bingham brought it to international attention — though local Quechua communities had always known of its presence.
+      </p>
+      <div class="facts-strip">
+        <div class="fact-item"><span class="fact-num">2,430m</span><span class="fact-label">Elevation</span></div>
+        <div class="fact-item"><span class="fact-num">~1450</span><span class="fact-label">Year Built</span></div>
+        <div class="fact-item"><span class="fact-num">1.5M+</span><span class="fact-label">Visitors / Year</span></div>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="timeline-title">Historical Timeline</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">c. 1450 AD</div>
+            <div class="tl-text">Construction ordered by Sapa Inca Pachacuti during the height of Inca expansion.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">c. 1572 AD</div>
+            <div class="tl-text">The site is abandoned, likely due to the Spanish conquest and smallpox epidemics.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1911</div>
+            <div class="tl-text">Hiram Bingham III, guided by local farmer Melchor Arteaga, documents the site for Yale University.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1983</div>
+            <div class="tl-text">Designated a UNESCO World Heritage Site and protected cultural monument.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2007</div>
+            <div class="tl-text">Voted one of the New Seven Wonders of the World in a global poll.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-detail: Inca Engineering -->
+  <div style="max-width:1300px;margin:4rem auto 0;padding:0 4rem;">
+    <div class="landmark-inner rev">
+      <div class="landmark-text reveal">
+        <div class="section-tag">Engineering &amp; Architecture</div>
+        <h2 class="landmark-h2" style="font-size:2rem;">Inca Engineering Mastery</h2>
+        <p class="landmark-desc">
+          The Inca used a technique called <em>ashlar masonry</em> — cutting stones so precisely that no mortar was needed. Blocks weighing up to 50 tonnes were transported up steep mountain slopes using ramps, ropes, and human labor. The city's design is aligned with astronomical events, including solstice sunrises at the Intihuatana stone. Its drainage system, terraced agriculture, and earthquake-resistant construction continue to astound modern engineers.
+        </p>
+        <div class="pull-quote">
+          "The Incas did not just build in the mountains — they built <em>with</em> the mountains, shaping stone as though it were clay."
+        </div>
+        <ul class="feature-list">
+          <li>Ashlar dry-stone masonry</li>
+          <li>Seismic-resistant foundations</li>
+          <li>Agricultural terraces (andenes)</li>
+          <li>Solar alignment — Intihuatana</li>
+          <li>Hydraulic water channels</li>
+          <li>200+ structures on site</li>
+        </ul>
+      </div>
+      <div class="landmark-media reveal reveal-delay-1">
+        <div class="landmark-img-stack">
+          <img class="landmark-img-main" src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=900&q=85" alt="Machu Picchu terraces" />
+          <img class="landmark-img-accent img-accent-tl" src="https://images.unsplash.com/photo-1580619305218-8423a7ef79b4?w=500&q=80" alt="Inca stonework" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Gallery Strip 1 -->
+<div class="gallery-strip">
+  <img class="gallery-strip-img" src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80" alt="Machu Picchu dawn" />
+  <img class="gallery-strip-img" src="https://images.unsplash.com/photo-1575036151535-20b037dda3c9?w=600&q=80" alt="Llama at Machu Picchu" />
+  <img class="gallery-strip-img" src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=600&q=80" alt="Inca architecture" />
+  <img class="gallery-strip-img" src="https://images.unsplash.com/photo-1628454785258-37c55b0cec7d?w=600&q=80" alt="Andean mountains" />
+</div>
+
+<!-- ══════════ SECTION 2: NAZCA LINES ══════════ -->
+<div class="section-band">Section II — Desert Geoglyphs</div>
+<section class="landmark alt-bg" id="nazca">
+  <div class="landmark-inner">
+    <div class="landmark-media reveal">
+      <div class="landmark-img-stack">
+        <img class="landmark-img-main" src="https://images.unsplash.com/photo-1574019723820-b7c02e2df571?w=900&q=85" alt="Nazca desert aerial" />
+        <img class="landmark-img-accent img-accent-br" src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=500&q=80" alt="Nazca lines detail" />
+        <div class="badge">UNESCO Heritage · 1994</div>
+      </div>
+    </div>
+    <div class="landmark-text reveal reveal-delay-1">
+      <div class="section-tag">Nazca Lines · Ica Region, Southern Peru</div>
+      <h2 class="landmark-h2">Mysteries of the Desert Floor</h2>
+      <p class="landmark-desc">
+        Etched into the arid coastal plain of southern Peru between 500 BC and 500 AD, the Nazca Lines comprise over 800 straight lines, 300 geometric figures, and more than 70 animal and plant biomorphs stretching across 450 square kilometres. Created by the Nazca civilization, the geoglyphs were made by removing the reddish-brown iron oxide pebbles to reveal the pale ground beneath. They are so vast that their true scale is only apparent from the air.
+      </p>
+      <div class="facts-strip">
+        <div class="fact-item"><span class="fact-num">450 km²</span><span class="fact-label">Area Covered</span></div>
+        <div class="fact-item"><span class="fact-num">800+</span><span class="fact-label">Straight Lines</span></div>
+        <div class="fact-item"><span class="fact-num">500 BC</span><span class="fact-label">Earliest Date</span></div>
+      </div>
+
+      <div class="timeline-title" style="margin-top:1.5rem;">Theories &amp; Research</div>
+      <ul class="feature-list">
+        <li>Astronomical calendar (Reiche)</li>
+        <li>Ritual walking paths</li>
+        <li>Water &amp; irrigation markers</li>
+        <li>Offerings to Andean deities</li>
+        <li>Drone mapping (2019–present)</li>
+        <li>AI-assisted discoveries (2022)</li>
+      </ul>
+
+      <div class="pull-quote">
+        "The desert itself became a canvas — the Nazca people transforming an entire landscape into an act of devotion, communication, or cosmic mapping."
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FULL BLEED 1 ══════════ -->
+<div class="full-bleed">
+  <img class="full-bleed-bg" src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=1800&q=85" alt="Nazca aerial" />
+  <div class="full-bleed-content">
+    <div class="full-bleed-tag reveal">Nazca Civilization · 100 AD – 800 AD</div>
+    <h2 class="full-bleed-h2 reveal reveal-delay-1">A People Who Spoke to the Sky</h2>
+    <div class="full-bleed-stat-row reveal reveal-delay-2">
+      <div class="fbs"><div class="fbs-num">70+</div><div class="fbs-label">Animal Figures</div></div>
+      <div class="fbs"><div class="fbs-num">2,000+</div><div class="fbs-label">Years Old</div></div>
+      <div class="fbs"><div class="fbs-num">143</div><div class="fbs-label">New Figures (AI, 2022)</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════ SECTION 3: LAKE TITICACA ══════════ -->
+<div class="section-band">Section III — Sacred Waters</div>
+<section class="landmark" id="titicaca">
+  <div class="landmark-inner rev">
+    <div class="landmark-text reveal">
+      <div class="section-tag">Lake Titicaca · Peru–Bolivia Border</div>
+      <h2 class="landmark-h2">The World's Highest Navigable Lake</h2>
+      <p class="landmark-desc">
+        Sitting at 3,812 metres above sea level on the Altiplano plateau, Lake Titicaca is the world's highest navigable lake, straddling the border between Peru and Bolivia. Revered as the birthplace of the Inca civilization in Andean mythology — where the sun god Inti sent his son Manco Cápac and Mama Ocllo to found the Inca Empire — the lake remains a living cultural landscape of the Quechua and Aymara peoples.
+      </p>
+      <div class="facts-strip">
+        <div class="fact-item"><span class="fact-num">3,812m</span><span class="fact-label">Elevation</span></div>
+        <div class="fact-item"><span class="fact-num">8,372 km²</span><span class="fact-label">Surface Area</span></div>
+        <div class="fact-item"><span class="fact-num">41</span><span class="fact-label">Islands</span></div>
+      </div>
+
+      <div class="timeline-title" style="margin-top:1.5rem;">Cultural Significance</div>
+      <ul class="feature-list">
+        <li>Inca creation mythology</li>
+        <li>Uros floating reed islands</li>
+        <li>Aymara &amp; Quechua communities</li>
+        <li>Totora reed boat traditions</li>
+        <li>Festival of Candelaria</li>
+        <li>Pre-Inca Tiwanaku culture</li>
+      </ul>
+
+      <div class="timeline-wrap" style="margin-top:1.5rem;">
+        <div class="timeline-title">The Uros Floating Islands</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">Pre-Inca Era</div>
+            <div class="tl-text">The Uros people begin building floating islands from totora reeds to escape stronger rival groups.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Inca Period</div>
+            <div class="tl-text">The lake serves as a ceremonial center; islands continue to expand across the waters.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Today</div>
+            <div class="tl-text">Over 70 floating islands host communities of the Uros people who maintain traditional lifestyles.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="landmark-media reveal reveal-delay-1">
+      <div class="landmark-img-stack">
+        <img class="landmark-img-main" src="https://images.unsplash.com/photo-1585579491604-4ccfc7bb4f6b?w=900&q=85" alt="Lake Titicaca reed boat" />
+        <img class="landmark-img-accent img-accent-tl" src="https://images.unsplash.com/photo-1548868686-4a20b28b1bff?w=500&q=80" alt="Uros Islands" />
+        <div class="badge">Highest Navigable Lake · World</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════ SECTION 4: CUSCO ══════════ -->
+<div class="section-band">Section IV — Imperial Capital</div>
+<section class="landmark alt-bg" id="cusco">
+  <div class="landmark-inner">
+    <div class="landmark-media reveal">
+      <div class="landmark-img-stack">
+        <img class="landmark-img-main" src="https://images.unsplash.com/photo-1580137189272-c9379f8864fd?w=900&q=85" alt="Cusco cathedral" />
+        <img class="landmark-img-accent img-accent-br" src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=500&q=80" alt="Cusco street" />
+        <div class="badge">UNESCO World Heritage · 1983</div>
+      </div>
+    </div>
+    <div class="landmark-text reveal reveal-delay-1">
+      <div class="section-tag">Cusco · Capital of the Inca Empire</div>
+      <h2 class="landmark-h2">The Navel of the World</h2>
+      <p class="landmark-desc">
+        Known as <em>Qusqu</em> in Quechua — meaning "navel of the world" — Cusco served as the political, religious, and cultural center of the Inca Empire from the 13th to the 16th century. At its height, the Inca Empire stretched over 4,000 kilometres from modern-day Colombia to Chile. When Spanish conquistadors arrived in 1533, they built a colonial city directly over Inca foundations, creating a unique architectural fusion that still defines Cusco's character today.
+      </p>
+      <div class="facts-strip">
+        <div class="fact-item"><span class="fact-num">3,399m</span><span class="fact-label">Elevation</span></div>
+        <div class="fact-item"><span class="fact-num">1200s</span><span class="fact-label">Founded</span></div>
+        <div class="fact-item"><span class="fact-num">~500K</span><span class="fact-label">Population</span></div>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="timeline-title">From Empire to Colonial City</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">c. 1200 AD</div>
+            <div class="tl-text">Legendary founding of Cusco by Manco Cápac, first Sapa Inca, per oral tradition.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1438–1471</div>
+            <div class="tl-text">Pachacuti expands the empire; Cusco rebuilt as an imperial capital shaped like a puma.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1533</div>
+            <div class="tl-text">Francisco Pizarro's conquistadors capture Cusco; the Spanish colonial city is established.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1650</div>
+            <div class="tl-text">Massive earthquake rebuilds much of Cusco, but Inca stone foundations remain intact beneath.</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="feature-list" style="margin-top:1.2rem;">
+        <li>Plaza de Armas</li>
+        <li>Coricancha (Temple of the Sun)</li>
+        <li>Sacsayhuamán fortress</li>
+        <li>Inti Raymi festival (June)</li>
+        <li>San Pedro Market</li>
+        <li>Quechua living language</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════ SECTION 5: CIVILIZATIONS ══════════ -->
+<section id="civilizations">
+  <div class="civ-inner">
+    <div class="civ-header reveal">
+      <div class="section-tag" style="text-align:center;">Before the Incas</div>
+      <h2 class="civ-h2">Ancient Civilizations of Peru</h2>
+      <p class="civ-sub">Thousands of years of culture, art, and belief — long before the Inca Empire arose</p>
+    </div>
+
+    <!-- Mega Timeline -->
+    <div class="mega-timeline">
+      <div class="mega-tl-item reveal">
+        <div class="mega-tl-left">
+          <div class="mega-tl-era">c. 3000–1800 BC</div>
+          <div class="mega-tl-civ">Norte Chico (Caral)</div>
+          <div class="mega-tl-desc">One of the earliest civilizations in the Americas, Caral flourished in the Supe Valley with monumental platform mounds, plazas, and evidence of complex social organization — all without pottery or writing.</div>
+        </div>
+        <div class="mega-tl-right"></div>
+        <div class="mega-tl-dot"></div>
+      </div>
+
+      <div class="mega-tl-item reveal">
+        <div class="mega-tl-left"></div>
+        <div class="mega-tl-right">
+          <div class="mega-tl-era">c. 900–200 BC</div>
+          <div class="mega-tl-civ">Chavín Culture</div>
+          <div class="mega-tl-desc">A major religious and cultural influence centred at Chavín de Huántar. Known for its fierce Staff God iconography, elaborate stone carvings, and ceremonial use of psychoactive plants, the Chavín spread their artistic and religious influence across a vast region.</div>
+        </div>
+        <div class="mega-tl-dot"></div>
+      </div>
+
+      <div class="mega-tl-item reveal">
+        <div class="mega-tl-left">
+          <div class="mega-tl-era">c. 100–800 AD</div>
+          <div class="mega-tl-civ">Moche (Mochica)</div>
+          <div class="mega-tl-desc">Masters of metallurgy and ceramics, the Moche built the Huaca del Sol and Huaca de la Luna pyramids. Their portrait ceramics and erotic vessels provide an extraordinary window into daily and ritual life along Peru's northern coast.</div>
+        </div>
+        <div class="mega-tl-right"></div>
+        <div class="mega-tl-dot"></div>
+      </div>
+
+      <div class="mega-tl-item reveal">
+        <div class="mega-tl-left"></div>
+        <div class="mega-tl-right">
+          <div class="mega-tl-era">c. 500 BC–700 AD</div>
+          <div class="mega-tl-civ">Nazca</div>
+          <div class="mega-tl-desc">Creators of the famous Nazca Lines, this civilization also produced stunning polychrome pottery and built complex underground aqueducts (puquios) that continue to function in the desert today.</div>
+        </div>
+        <div class="mega-tl-dot"></div>
+      </div>
+
+      <div class="mega-tl-item reveal">
+        <div class="mega-tl-left">
+          <div class="mega-tl-era">c. 600–1100 AD</div>
+          <div class="mega-tl-civ">Tiwanaku</div>
+          <div class="mega-tl-desc">Centered on the Bolivian shores of Lake Titicaca, the Tiwanaku state profoundly influenced Andean civilization with its sun-gate architecture, raised-field agriculture (suka kollus), and expansive spiritual ideology.</div>
+        </div>
+        <div class="mega-tl-right"></div>
+        <div class="mega-tl-dot"></div>
+      </div>
+
+      <div class="mega-tl-item reveal">
+        <div class="mega-tl-left"></div>
+        <div class="mega-tl-right">
+          <div class="mega-tl-era">c. 1438–1533 AD</div>
+          <div class="mega-tl-civ">Inca Empire (Tawantinsuyu)</div>
+          <div class="mega-tl-desc">The largest pre-Columbian empire in the Americas, spanning over 4,000 km of western South America. The Inca synthesized and elevated all prior Andean traditions into an empire governed by the divine Sapa Inca, connected by 40,000 km of roads.</div>
+        </div>
+        <div class="mega-tl-dot"></div>
+      </div>
+    </div>
+
+    <!-- Civ Cards -->
+    <div class="civ-cards">
+      <div class="civ-card reveal">
+        <div class="civ-card-icon">🏺</div>
+        <div class="civ-card-name">Paracas</div>
+        <div class="civ-card-period">800 BC – 100 AD</div>
+        <div class="civ-card-text">Renowned for extraordinarily preserved textiles and the Paracas Candelabra geoglyph etched into coastal cliffs. Their burial bundles reveal sophisticated textile arts and early evidence of cranial surgery.</div>
+      </div>
+      <div class="civ-card reveal reveal-delay-1">
+        <div class="civ-card-icon">🌊</div>
+        <div class="civ-card-name">Chimú</div>
+        <div class="civ-card-period">900 – 1470 AD</div>
+        <div class="civ-card-text">Builders of Chan Chan, the largest pre-Columbian city in South America. Masters of gold and silver work, the Chimú maintained a highly stratified urban society on the northern coast until absorbed by the Inca.</div>
+      </div>
+      <div class="civ-card reveal reveal-delay-2">
+        <div class="civ-card-icon">☀️</div>
+        <div class="civ-card-name">Wari</div>
+        <div class="civ-card-period">600 – 1100 AD</div>
+        <div class="civ-card-text">Precursors to the Inca administrative system, the Wari built planned cities across the highlands and developed early quipu (knotted string) record-keeping systems that influenced Inca governance.</div>
+      </div>
+      <div class="civ-card reveal reveal-delay-3">
+        <div class="civ-card-icon">🗿</div>
+        <div class="civ-card-name">Chavín</div>
+        <div class="civ-card-period">900 – 200 BC</div>
+        <div class="civ-card-text">A pan-Andean religious cult centered at Chavín de Huántar, featuring iconic jaguar-serpent-eagle iconography. Their influence on subsequent Andean civilizations in art and religion is immeasurable.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MAP SECTION ══════════ -->
+<div class="section-band">Interactive Map</div>
+<section class="map-section">
+  <div class="map-inner">
+    <div class="map-header reveal">
+      <h2 class="map-h2">Explore Peru's Landmark Locations</h2>
+      <p class="map-sub">Navigate the major historic sites across the Peruvian landscape</p>
+    </div>
+    <div class="map-frame reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m56!1m12!1m3!1d15779826.74895978!2d-80.7282!3d-9.19!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m41!3e0!4m5!1s0x916d60e2f4d9dcf5%3A0x3e1bef51e2fb9dc3!2sMachu%20Picchu!3m2!1d-13.1631!2d-72.5449!4m5!1s0x9172fdf28f5e5005%3A0x1a9b1e9e6e6e6e6e!2sNazca%20Lines%2C%20Ica%2C%20Peru!3m2!1d-14.7317!2d-75.1288!4m5!1s0x9161ca06b33f0ef5%3A0x6e4ebcd72cc0b3d7!2sCusco!3m2!1d-13.5319!2d-71.9675!4m5!1s0x9161ca06b33f0ef5%3A0x6e4ebcd72cc0b3d7!2sLake%20Titicaca!3m2!1d-15.7778!2d-69.1831!5e0!3m2!1sen!2sus!4v1680000000000!5m2!1sen!2sus"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Peru landmarks map">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Gallery Strip 2 -->
+<div class="gallery-strip">
+  <img class="gallery-strip-img" src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=600&q=80" alt="Cusco" />
+  <img class="gallery-strip-img" src="https://images.unsplash.com/photo-1580137189272-c9379f8864fd?w=600&q=80" alt="Peru landscape" />
+  <img class="gallery-strip-img" src="https://images.unsplash.com/photo-1548868686-4a20b28b1bff?w=600&q=80" alt="Andean culture" />
+  <img class="gallery-strip-img" src="https://images.unsplash.com/photo-1585579491604-4ccfc7bb4f6b?w=600&q=80" alt="Lake Titicaca" />
+</div>
+
+<!-- ══════════ SOURCES ══════════ -->
+<section id="sources">
+  <div class="sources-inner">
+    <h2 class="sources-h2 reveal">References &amp; Sources</h2>
+    <div class="sources-rule"></div>
+    <div class="source-item reveal">
+      <div class="source-num">1</div>
+      <div class="source-text">Bingham, H. (1913). <em>In the Wonderland of Peru: The Work Accomplished by the Peruvian Expedition of 1912.</em> National Geographic Society. Washington, D.C.</div>
+    </div>
+    <div class="source-item reveal reveal-delay-1">
+      <div class="source-num">2</div>
+      <div class="source-text">UNESCO. (1983). <em>Historic Sanctuary of Machu Picchu.</em> World Heritage List. United Nations Educational, Scientific and Cultural Organization. https://whc.unesco.org/en/list/274</div>
+    </div>
+    <div class="source-item reveal reveal-delay-2">
+      <div class="source-num">3</div>
+      <div class="source-text">Reinhard, J. (1996). <em>The Nazca Lines: A New Perspective on Their Origin and Meanings.</em> Editorial Los Pinos. Lima, Peru.</div>
+    </div>
+    <div class="source-item reveal">
+      <div class="source-num">4</div>
+      <div class="source-text">D'Altroy, T. N. (2002). <em>The Incas.</em> Blackwell Publishers. Malden, MA.</div>
+    </div>
+    <div class="source-item reveal reveal-delay-1">
+      <div class="source-num">5</div>
+      <div class="source-text">Moseley, M. E. (2001). <em>The Incas and Their Ancestors: The Archaeology of Peru</em> (Revised ed.). Thames &amp; Hudson. London.</div>
+    </div>
+    <div class="source-item reveal reveal-delay-2">
+      <div class="source-num">6</div>
+      <div class="source-text">Silverman, H., &amp; Proulx, D. A. (2002). <em>The Nasca.</em> Blackwell Publishers. Malden, MA.</div>
+    </div>
+    <div class="source-item reveal">
+      <div class="source-num">7</div>
+      <div class="source-text">Pillsbury, J. (Ed.). (2008). <em>Guide to Documentary Sources for Andean Studies, 1530–1900.</em> University of Oklahoma Press. Norman, OK.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">PERU · LANDMARKS &amp; HISTORY</div>
+      <p class="footer-brand-text">An educational resource dedicated to the extraordinary archaeological heritage and living cultures of Peru — from the cloud forests of Machu Picchu to the ancient geoglyphs of Nazca.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Landmarks</div>
+      <ul class="footer-links">
+        <li><a href="#machu-picchu">Machu Picchu</a></li>
+        <li><a href="#nazca">Nazca Lines</a></li>
+        <li><a href="#titicaca">Lake Titicaca</a></li>
+        <li><a href="#cusco">Cusco</a></li>
+        <li><a href="#civilizations">Ancient Civilizations</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Facts</div>
+      <div class="footer-fact-item">
+        <div class="footer-fact-label">Capital</div>
+        <div class="footer-fact-val">Lima</div>
+      </div>
+      <div class="footer-fact-item">
+        <div class="footer-fact-label">Official Languages</div>
+        <div class="footer-fact-val">Spanish, Quechua, Aymara</div>
+      </div>
+      <div class="footer-fact-item">
+        <div class="footer-fact-label">Independence</div>
+        <div class="footer-fact-val">July 28, 1821</div>
+      </div>
+      <div class="footer-fact-item">
+        <div class="footer-fact-label">UNESCO Sites</div>
+        <div class="footer-fact-val">13 listed properties</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Geography</div>
+      <div class="footer-fact-item">
+        <div class="footer-fact-label">Area</div>
+        <div class="footer-fact-val">1,285,216 km²</div>
+      </div>
+      <div class="footer-fact-item">
+        <div class="footer-fact-label">Population</div>
+        <div class="footer-fact-val">~34 million</div>
+      </div>
+      <div class="footer-fact-item">
+        <div class="footer-fact-label">Highest Peak</div>
+        <div class="footer-fact-val">Huascarán — 6,768m</div>
+      </div>
+      <div class="footer-fact-item">
+        <div class="footer-fact-label">Currency</div>
+        <div class="footer-fact-val">Peruvian Sol (PEN)</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">Educational resource · Content sourced from academic and UNESCO publications · Not for commercial use</span>
+    <span class="footer-flag">🇵🇪</span>
+  </div>
+</footer>
+
+<!-- ══════════ SCRIPTS ══════════ -->
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Nav background on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.background = window.scrollY > 80
+      ? 'rgba(12, 8, 4, 0.97)'
+      : 'rgba(26, 18, 8, 0.92)';
+  });
+
+  // Hamburger toggle
+  const ham = document.getElementById('hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  ham.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.cssText = open
+      ? ''
+      : 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#0C0804;padding:1.5rem 2rem;gap:1.2rem;border-bottom:1px solid rgba(201,150,42,0.2);z-index:999';
+  });
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+    });
+    navAnchors.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
